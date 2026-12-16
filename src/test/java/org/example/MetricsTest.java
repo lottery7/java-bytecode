@@ -15,7 +15,8 @@ class MetricsTest {
     static class Animal {
         String name;
 
-        void speak() {}
+        void speak() {
+        }
     }
 
     static class Dog extends Animal {
@@ -23,7 +24,8 @@ class MetricsTest {
         int age;
 
         @Override
-        void speak() {}
+        void speak() {
+        }
 
         void speak(int times) {
             for (int i = 0; i < times; i++) {
@@ -32,7 +34,20 @@ class MetricsTest {
         }
     }
 
-    static class Puppy extends Dog {}
+    static class Puppy extends Dog {
+    }
+
+    static class AnimalSounds {
+        String sound(int id) {
+            return switch (id) {
+                case 1 -> "woof";
+                case 2 -> "meow";
+                case 3 -> "moo";
+                default -> "unknown";
+            };
+        }
+    }
+
 
     @Test
     void threeGenerationsHaveDepthsZeroOneAndTwo() throws IOException {
@@ -74,7 +89,8 @@ class MetricsTest {
 
         class Cat implements Pet {
             @Override
-            public void play() {}
+            public void play() {
+            }
         }
 
         var metrics = analyze(Pet.class, Cat.class);
@@ -84,17 +100,6 @@ class MetricsTest {
 
     @Test
     void countsSwitchWithSeveralCasesAsOneCondition() throws IOException {
-        class AnimalSounds {
-            String sound(int id) {
-                return switch (id) {
-                    case 1 -> "woof";
-                    case 2 -> "meow";
-                    case 3 -> "moo";
-                    default -> "unknown";
-                };
-            }
-        }
-
         var abc = analyze(AnimalSounds.class).abc();
 
         assertEquals(1, abc.conditions);
